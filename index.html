@@ -1,1054 +1,78 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Jay Values</title>
-  <link rel="icon" type="image/png" href="favicon.png">
-  
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --bg: #f0f4f8;
-      --ink: #1a2332;
-      --muted: #4a5568;
-      --accent: #0066ff;
-      --accent-dark: #0052cc;
-      --maxWidth: 1200px;
-    }
-
-    html,body{
-      margin:0;
-      padding:0;
-      background:var(--bg);
-      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      color:var(--ink);
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
-
-    /* page container */
-    .page{
-      width:min(94%, var(--maxWidth));
-      margin:0 auto;
-      padding-top:28px;
-      box-sizing:border-box;
-    }
-
-    /* header */
-    header{
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px 24px;
-      justify-content:space-between;
-      align-items:center;
-      margin-bottom:0;
-      padding-top:4px;
-    }
-    .logo{
-      font-family:"Playfair Display", serif;
-      color:var(--accent);
-      font-size:42px;
-      font-weight:400;
-      line-height:1;
-    }
-    nav{
-      display:flex;
-      flex-wrap:wrap;
-      gap:12px 26px;
-      align-items:center;
-      font-size:15px;
-    }
-    nav a{ color:var(--ink); text-decoration:none; }
-    nav a:hover{ color:var(--accent); }
-    .social svg{ width:20px; height:20px; fill:var(--accent); }
-
-    /* HERO layout */
-    .hero-outer {
-      width:100%;
-      box-sizing:border-box;
-      margin-top: 96px;
-      margin-bottom: 28px;
-    }
-    .hero {
-      max-width:100%;
-      margin-left:0;
-    }
-    .hero-title{
-      font-family:"Playfair Display", serif;
-      color:var(--accent);
-      font-weight:400;
-      line-height:1.15;
-      font-size: clamp(17px, 1.9vw, 26px);
-      margin:0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing:.1px;
-    }
-
-    /* ── METRIC CARDS ─────────────────────────────────────── */
-    .metrics-row {
-      display: flex;
-      gap: 14px;
-      margin-bottom: 28px;
-      flex-wrap: nowrap;
-      align-items: stretch;
-    }
-
-    /* S&P card — widest */
-    .metric-card-wide {
-      background: #dde4f0;
-      border-radius: 14px;
-      padding: 22px 28px 18px 28px;
-      flex: 3;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* India CRP card — medium */
-    .metric-card-narrow {
-      background: #dde4f0;
-      border-radius: 14px;
-      padding: 18px 16px 14px 16px;
-      flex: 0.95;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Writings card — smallest */
-    .metric-card-writings {
-      background: #dde4f0;
-      border-radius: 14px;
-      padding: 22px 18px 18px 18px;
-      flex: 0.85;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .metric-card-title {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 15px;
-      margin: 0 0 2px 0;
-    }
-
-    .metric-card-sub {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 16px 0;
-    }
-
-    /* Row of multiple metric values inside the wide card */
-    .metric-values-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      flex: 1;
-      padding: 0 6%;
-    }
-
-    .metric-value-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .metric-value-number {
-      font-size: 25px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.5px;
-      line-height: 1;
-      margin: 0 0 6px 0;
-    }
-
-    .metric-value-label {
-      color: var(--muted);
-      font-size: 11.5px;
-      line-height: 1.4;
-      max-width: 150px;
-    }
-
-    /* Single large value for the narrow card */
-    .metric-card-value {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.5px;
-      line-height: 1;
-      margin: 0 0 6px 0;
-      flex: 1;
-    }
-
-    /* spacer pushes download link to bottom */
-    .metric-card-spacer {
-      flex: 1;
-    }
-
-    .metric-card-link {
-      color: var(--accent);
-      font-size: 13px;
-      text-decoration: none;
-      margin-top: 18px;
-      display: block;
-    }
-
-    .metric-card-link:hover { text-decoration: underline; }
-
-    /* Writings links */
-    .writings-link {
-      display: block;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(0,102,255,.10);
-      line-height: 1.4;
-      transition: color 0.15s;
-      text-align: center;
-    }
-    .writings-link:last-child {
-      border-bottom: none;
-    }
-    .writings-link:hover {
-      color: var(--accent);
-    }
-
-    /* ── FEATURED CARD ───────────────────────────────────── */
-    .featured-section {
-      margin-bottom: 0;
-      padding-bottom: 72px;
-      border-bottom: 1px solid rgba(0,102,255,.12);
-    }
-
-    .featured-card {
-      background: #dde4f0;
-      border-radius: 20px;
-      padding: 36px 40px;
-    }
-
-    .featured-inner {
-      display: flex;
-      gap: 40px;
-      align-items: flex-start;
-    }
-
-    .featured-img-wrap {
-      flex-shrink: 0;
-      width: 220px;
-    }
-
-    .featured-img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0 6px 24px rgba(0,0,0,.18);
-      display: block;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .featured-img:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 32px rgba(0,0,0,.22);
-    }
-
-    .img-hint {
-      text-align: center;
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      opacity: 0.7;
-    }
-
-    .featured-body { flex: 1; }
-
-    .featured-title {
-      font-family: Inter, sans-serif;
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 26px;
-      margin: 0 0 6px 0;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .featured-title:hover { text-decoration: underline; }
-
-    .featured-edition {
-      color: var(--muted);
-      font-size: 15px;
-      margin: 0 0 16px 0;
-    }
-
-    .featured-desc {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.8;
-      max-width: 680px;
-      margin: 0;
-    }
-
-    .featured-toggle-row {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      margin-top: 20px;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 15px;
-      cursor: pointer;
-      user-select: none;
-      width: 100%;
-    }
-
-    .featured-toggle-row:hover { opacity: 0.75; }
-
-    /* Previous edition collapsible */
-    .featured-prev {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.55s ease-out;
-    }
-
-    .featured-prev.open {
-      max-height: 600px;
-      transition: max-height 0.65s ease-in;
-    }
-
-    .featured-prev-inner {
-      border-top: 1px solid rgba(0,102,255,.15);
-      margin-top: 28px;
-      padding-top: 28px;
-    }
-
-    .prev-inner-content {
-      display: flex;
-      gap: 28px;
-      align-items: flex-start;
-    }
-
-    .prev-img-wrap {
-      flex-shrink: 0;
-      width: 130px;
-    }
-
-    .prev-img {
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-      box-shadow: 0 4px 16px rgba(0,0,0,.15);
-      display: block;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .prev-img:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,.2);
-    }
-
-    .prev-img-hint {
-      text-align: center;
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--muted);
-      opacity: 0.7;
-    }
-
-    .prev-body { flex: 1; }
-
-    .prev-title {
-      font-family: Inter, sans-serif;
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 18px;
-      margin: 0 0 4px 0;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .prev-title:hover { text-decoration: underline; }
-
-    .prev-edition {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 10px 0;
-    }
-
-    .prev-desc {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.75;
-      max-width: 600px;
-      margin: 0;
-    }
-
-    .toggle-arrow {
-      display: inline-block;
-      font-size: 18px;
-      font-style: normal;
-    }
-
-    /* ── PERSONAL PROJECTS CARDS ─────────────────────────── */
-    .pp-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 48px;
-      margin-top: 48px;
-    }
-    .pp-card { min-width: 0; }
-    .pp-cover-link { display: block; }
-    .pp-cover {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: contain;
-      background: #ffffff;
-      border-radius: 8px;
-      box-shadow: 0 6px 24px rgba(0,0,0,.14);
-      display: block;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .pp-cover:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 32px rgba(0,0,0,.2);
-    }
-    .pp-title {
-      font-family: Inter, system-ui;
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 20px;
-      line-height: 1.35;
-      margin: 22px 0 4px 0;
-    }
-    .pp-date {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 0 0 14px 0;
-    }
-    .pp-points {
-      margin: 0 0 20px 0;
-      padding-left: 20px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
-    .pp-points li { margin-bottom: 6px; }
-    @media (max-width:800px){
-      .pp-grid { grid-template-columns: 1fr; gap: 56px; }
-    }
-
-    /* ── generic section style ───────────────────────────── */
-    .section{
-      display:grid;
-      grid-template-columns:320px 1fr;
-      gap:50px;
-      align-items:start;
-      padding:72px 0;
-      border-1px solid rgba(0,102,255,.12);
-    }
-
-    /* Projects sections (Personal Projects + WACC Tools) - full width, same look */
-    .projects-section {
-      display: block;
-      padding:72px 0;
-    }
-
-    .left{
-      font-family:"Playfair Display", serif;
-      color:var(--accent);
-      font-size:32px;
-      line-height:1.05;
-    }
-    .meta{ margin-top:8px; color:var(--muted); font-style:italic; font-size:15px; }
-    .right{ font-size:17px; color:var(--muted); line-height:1.85; }
-
-    .projects-left {
-      font-family:"Playfair Display", serif;
-      color:var(--accent);
-      font-size:44px;
-      line-height:1.05;
-      margin-bottom:6px;
-    }
-    .projects-sub {
-      font-style:italic;
-      color:var(--muted);
-      margin-top:6px;
-      font-size:15px;
-    }
-
-    .project-item {
-      margin-bottom:48px;
-      padding-bottom:28px;
-      border-bottom:1px solid rgba(0,102,255,.06);
-      max-width:100%;
-    }
-    .project-item:last-child { border-bottom: none; }
-    .project-item h3 {
-      margin:0 0 16px 0;
-      font-family:Inter, system-ui;
-      font-weight:700;
-      color:var(--accent);
-      font-size:20px;
-      max-width:90%;
-    }
-    .project-item .desc {
-      color:var(--muted);
-      margin-bottom:18px;
-      max-width:90%;
-    }
-
-    .project-btn{
-      display:inline-block;
-      background:#ffffff;
-      color:var(--accent);
-      border-radius:6px;
-      padding:10px 18px;
-      border:2px solid var(--accent);
-      text-decoration:none;
-      font-size:14px;
-      font-weight:600;
-      cursor:pointer;
-      transition: all 0.2s;
-      box-shadow: 0 2px 6px rgba(0,102,255,.1);
-    }
-    .project-btn:hover {
-      background:var(--accent);
-      color:#ffffff;
-      box-shadow: 0 4px 12px rgba(0,102,255,.25);
-      transform: translateY(-1px);
-    }
-    .project-btn:active{ transform:translateY(1px); }
-
-    .pdf-viewer{
-      margin-top:18px;
-      border-radius:8px;
-      overflow:hidden;
-      display:none;
-      background:#ffffff;
-      min-height:420px;
-      border:1px solid rgba(0,102,255,.12);
-      box-shadow: 0 4px 12px rgba(0,102,255,.08);
-    }
-
-    @keyframes erp-flicker {
-      0%   { background: transparent; }
-      15%  { background: rgba(0,102,255,0.18); }
-      30%  { background: transparent; }
-      50%  { background: rgba(0,102,255,0.18); }
-      65%  { background: transparent; }
-      82%  { background: rgba(0,102,255,0.12); }
-      100% { background: transparent; }
-    }
-    .erp-flicker {
-      animation: erp-flicker 1.4s ease-in-out;
-      border-radius: 8px;
-    }
-
-    footer{
-      padding:32px 0;
-      color:var(--muted);
-      font-size:14px;
-      border-top:1px solid rgba(0,102,255,.1);
-    }
-
-    /* ── Responsive ──────────────────────────────────────── */
-    @media (max-width:1000px){
-      .metrics-row { flex-wrap: wrap; }
-      .metric-card-wide { flex: 1 1 100%; }
-      .metric-card-narrow, .metric-card-writings { flex: 1 1 calc(50% - 7px); }
-    }
-    @media (max-width:900px){
-      .hero-title{ white-space: normal; font-size: clamp(16px, 3vw, 22px); }
-      .metric-values-row { gap: 20px; }
-    }
-    @media (max-width:700px){
-      .featured-inner { flex-direction: column; gap: 24px; }
-      .featured-img-wrap { width: 100%; max-width: 200px; }
-      .featured-card { padding: 24px 20px; }
-      .prev-inner-content { flex-direction: column; gap: 16px; }
-      .prev-img-wrap { width: 100%; max-width: 140px; }
-      .metric-card-narrow, .metric-card-writings { flex: 1 1 100%; }
-      .section{ grid-template-columns: 1fr; padding:48px 0; }
-    }
-    @media (max-width:520px){
-      .logo{ font-size:30px; }
-      nav{ gap:10px 14px; font-size:14px; }
-      .hero-title{ font-size:16px; white-space: normal; }
-      .projects-left{ font-size:28px; }
-    }
-  </style>
-</head>
-
-<body>
-  <div class="page">
-
-    <!-- ── HEADER ───────────────────────────────────────── -->
-    <header>
-      <div class="logo">Jay Prakash</div>
-      <nav>
-        <a href="RESUME JAYPRAKASH 2026.pdf" target="_blank">Resume</a>
-        <a href="#personal-projects">Personal Projects</a>
-        <a href="#infographics">Infographics</a>
-        <a href="#wacc-tools">WACC Tools</a>
-        <a href="#contact">Contact</a>
-        <a class="social" href="https://www.linkedin.com/in/jayprak4sh" target="_blank" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4zM8.5 8h3.8v2.2h.06c.53-1 1.82-2 3.74-2 4 0 4.75 2.6 4.75 6V24h-4v-7.4c0-1.76-.03-4-2.44-4-2.45 0-2.82 1.9-2.82 3.86V24h-4z"/>
-          </svg>
-        </a>
-      </nav>
-    </header>
-
-    <!-- ── HERO ─────────────────────────────────────────── -->
-    <div class="hero-outer" id="about">
-      <div class="hero">
-        <h1 class="hero-title">
-          Hi, I like to build models, measure value, and tell the story behind the numbers.
-        </h1>
-      </div>
-    </div>
-
-    <!-- ── METRIC CARDS ──────────────────────────────────── -->
-    <div class="metrics-row">
-
-      <!-- S&P 500 — wide card with 3 sub-metrics -->
-      <div class="metric-card-wide">
-        <p class="metric-card-title">Implied ERP of S&amp;P 500</p>
-        <p class="metric-card-sub">October 2026</p>
-        <div class="metric-values-row">
-          <div class="metric-value-item">
-            <span class="metric-value-number">3.48%</span>
-            <span class="metric-value-label">Trailing 12 Months EPS, with Average Payout Last 10 Years</span>
-          </div>
-          <div class="metric-value-item">
-            <span class="metric-value-number">6.16%</span>
-            <span class="metric-value-label">Average CF yield last 10 years</span>
-          </div>
-          <div class="metric-value-item">
-            <span class="metric-value-number">3.71%</span>
-            <span class="metric-value-label">Trailing 12 month cash yield</span>
-          </div>
-        </div>
-        <a class="metric-card-link" href="SP500 Implied ERP and Valuation.xlsx" download>Download the Implied ERP Calculator for S&amp;P 500</a>
-      </div>
-
-      <!-- India CRP — medium card -->
-      <div class="metric-card-narrow">
-        <p class="metric-card-title" style="text-align:center;">Country Risk Premium</p>
-        <p class="metric-card-sub" style="text-align:center; margin-bottom:12px;">India</p>
-        <div style="display:flex; flex-direction:column; align-items:center; flex:1; justify-content:flex-start; margin-top:5px;">
-          <p class="metric-card-value" style="text-align:center; margin-bottom:6px; flex:unset;">3.65%</p>
-          <span class="metric-value-label" style="text-align:center; max-width:160px;">Nifty 50, With Nifty 10 Year Benchmark G Sec</span>
-        </div>
-        <p style="text-align:center; font-size:11px; font-style:italic; color:var(--muted); margin:12px 0 0 0;">Source: APAC CRP</p>
-      </div>
-
-      <!-- Writings card — smallest -->
-      <div class="metric-card-writings">
-        <p class="metric-card-title" style="text-align:center;">Writings</p>
-        <div style="margin-top: 14px; display:flex; flex-direction:column; gap:0;">
-          <a class="writings-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6817942" target="_blank">Global ERP &amp; CRP Methodology</a>
-          <a class="writings-link" href="APAC Country Risk Premium.pdf" target="_blank" style="margin-top:18px;">APAC Country Risk Premium</a>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ── FEATURED: COST OF CAPITAL INDIA ──────────────── -->
-    <section class="featured-section">
-
-      <div class="featured-card">
-
-        <!-- 2026 Edition -->
-        <div class="featured-inner">
-          <div class="featured-img-wrap">
-            <a href="WACC India 2026.pdf" target="_blank">
-              <img src="cover-2026.png" alt="Cost of Capital India 2026 cover" class="featured-img">
-            </a>
-            <p class="img-hint">Click to open PDF</p>
-          </div>
-          <div class="featured-body">
-            <a class="featured-title" href="WACC India 2026.pdf" target="_blank">Cost of Capital India 2026</a>
-            <p class="featured-edition">2<sup>nd</sup> Edition</p>
-            <p class="featured-desc">
-              Independent valuation study covering 130 Indian companies across 13 sectors, focused on estimating
-              economically realistic costs of capital through implied ERP, bottom-up beta methodology, and
-              revenue-weighted country risk premiums.
-            </p>
-
-            <!-- Previous Edition toggle -->
-            <div class="featured-toggle-row" onclick="togglePrevEdition()">
-              Previous Edition
-            </div>
-          </div>
-        </div>
-
-        <!-- 2025 Edition (hidden by default) — smaller -->
-        <div class="featured-prev" id="prev-edition">
-          <div class="featured-prev-inner">
-            <div class="prev-inner-content">
-              <div class="prev-img-wrap">
-                <a href="Cost of Capital India - march.pdf" target="_blank">
-                  <img src="cover-2025.png" alt="Cost of Capital India 2025 cover" class="prev-img">
-                </a>
-                <p class="prev-img-hint">Click to open PDF</p>
-              </div>
-              <div class="prev-body">
-                <a class="prev-title" href="Cost of Capital India - march.pdf" target="_blank">Cost of Capital India 2025</a>
-                <p class="prev-edition">1<sup>st</sup> Edition</p>
-                <p class="prev-desc">
-                  Comprehensive report on WACC by analysing India's 187 largest companies across 18 sectors,
-                  covering 65% of listed market capitalisation to estimate sector-wise and country-wise benchmarks
-                  for average Ke, Kd, and WACC.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ── PERSONAL PROJECTS ─────────────────────────────── -->
-    <section id="personal-projects" class="projects-section" aria-labelledby="personal-projects-title">
-      <div class="projects-left" id="personal-projects-title">Personal Projects</div>
-
-      <div class="pp-grid">
-
-        <!-- 1. Sun Pharma / Organon merger deck -->
-        <div class="pp-card">
-          <a class="pp-cover-link" href="Sunpharma and OGN merger_finaldeck.pdf" target="_blank">
-            <canvas class="pp-cover" data-pdf="Sunpharma and OGN merger_finaldeck.pdf" role="img" aria-label="First slide of the Sun Pharma and Organon M&amp;A deck"></canvas>
-          </a>
-          <h3 class="pp-title">M&amp;A Analysis: Sun Pharma's Acquisition of Organon &amp; Co.</h3>
-          <p class="pp-date">October 2026</p>
-          <ul class="pp-points">
-            <li>DCF values OGN at $12.73-$12.84 per share against Sun's $14.00 all-cash offer; comps give $5.49-$11.02.</li>
-            <li>Deal IRR of 10.5% vs. Sun's 7.9% WACC, break even at ~19% of the $350mm synergies.</li>
-            <li>Cash + debt is 17% to 38% EPS accretive (FY28–FY31). Recommends proceeding at $14.00 with a price ceiling of $15.91.</li>
-          </ul>
-          <a class="project-btn" href="Sunpharma and OGN merger_finaldeck.pdf" target="_blank">Open in New Tab</a>
-        </div>
-
-        <!-- 2. Page Industries valuation report -->
-        <div class="pp-card">
-          <a class="pp-cover-link" href="Page industries valuation report.pdf" target="_blank">
-            <canvas class="pp-cover" data-pdf="Page industries valuation report.pdf" role="img" aria-label="Cover page of the Page Industries valuation report"></canvas>
-          </a>
-          <h3 class="pp-title">Business Analysis &amp; Equity Valuation: Page Industries Ltd.</h3>
-          <p class="pp-date">November 2025</p>
-          <ul class="pp-points">
-            <li>10-year DCF at a 14.9% WACC values the equity at ₹14,228 Cr (perpetual growth) and ₹19,916 Cr (exit multiple), against a ₹49,451 Cr market cap.</li>
-            <li>P/E comparison with Lux, Rupa and Dollar gives ₹16,171 Cr, about 67% below the market value.</li>
-            <li>Concludes the stock is heavily overvalued on fundamentals (~64%), with the premium explained by Page's leadership in premium innerwear.</li>
-          </ul>
-          <a class="project-btn" href="Page industries valuation report.pdf" target="_blank">Open in New Tab</a>
-        </div>
-
-      </div>
-    </section>
-
-
-<!-- ── INFOGRAPHICS ───────────────────────────────────── -->
-<section id="infographics" class="infographics-section">
-
-  <style>
-   .infographics-section {
-  position: relative;
-  padding: 72px 0;
-  border: none;
-  isolation: isolate;
-}
-
-.infographics-section::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  left:50%;
-  width:100vw;
-  transform:translateX(-50%);
-  background:#ffffff;
-  z-index:-1;
-}
-
-    .infographics-title {
-      font-family: "Playfair Display", serif;
-      color: var(--accent);
-      font-size: 44px;
-      line-height: 1.05;
-      margin-top:-20px;
-      margin-bottom: 24px;
-    }
-
-    .ig-tab-row {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 48px;
-    }
-
-    .ig-tab {
-      padding: 10px 22px;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s;
-      font-family: Inter, sans-serif;
-      border: 2px solid var(--accent);
-      background: transparent;
-      color: var(--accent);
-    }
-
-    .ig-tab.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .ig-tab:hover:not(.active) {
-      background: rgba(0,102,255,0.07);
-    }
-
-    .infographics-grid {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) 380px;
-      grid-template-areas:
-        "map-header   region-header"
-        "map          blocks"
-        "map-footer   .";
-      column-gap: 24px;
-      row-gap: 0;
-    }
-    .ig-map-header    { grid-area: map-header;    padding-bottom: 16px; }
-    .ig-region-header {
-      grid-area: region-header;
-      padding-bottom: 16px;
-      align-self: start;
-      color: var(--accent);
-      font-size: 20px;
-      font-weight: 700;
-    }
-    .ig-map       { grid-area: map; }
-    .ig-blocks    { grid-area: blocks; display: flex; flex-direction: column; }
-    .ig-map-footer { grid-area: map-footer; padding-top: 18px; }
-
-    .ig-map-header h2 { font-size: 20px; font-weight: 700; color:var(--accent); margin: 0 0 4px 0; }
-    .info-sub       { font-size: 13px; color: #4a5568; margin: 0; }
-
-    .map-card { background: #dde4f0; border-radius: 16px; padding: 12px; }
-    #mapWrap  { width: 100%; background: #e2e8f4; border-radius: 16px; overflow: hidden; position: relative; }
-    #loading  { padding: 60px; text-align: center; font-size: 13px; color: #4a5568; }
-
-    .legend-wrap   { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
-    .grad-bar      { flex: 1; min-width: 160px; height: 12px; border-radius: 6px; background: linear-gradient(to right,#006d2c,#31a354,#ffff99,#fecc5c,#fd8d3c,#f03b20,#800000); }
-    .no-data-pill  { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #4a5568; }
-    .swatch        { width: 13px; height: 13px; border-radius: 3px; }
-
-    #tip        { display: none; position: fixed; background: #fff; border: 1px solid #dde4f0; border-radius: 10px; padding: 10px 14px; font-size: 12px; pointer-events: none; z-index: 9999; box-shadow: 0 4px 20px rgba(0,0,0,.13); line-height: 1.7; min-width: 140px; }
-    #tip strong { font-size: 14px; color: #0066ff; }
-    .badge      { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 10px; background: #e8edf5; color: #4a5568; margin-top: 2px; }
-
-    .region-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      align-content: space-between;
-    }
-    .region-box   { background: #dde4f0; border-radius: 10px; padding: 12px 8px; text-align: center; }
-    .region-name  { color: var(--accent); font-size: 10px; font-weight: 700; line-height: 1.3; }
-    .region-value { margin-top: 6px; font-size: 18px; font-weight: 700; }
-
-    @media (max-width: 900px) {
-      .infographics-grid {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-          "map-header"
-          "region-header"
-          "map"
-          "blocks"
-          "map-footer";
-      }
-    }
-  </style>
-
-  <div class="infographics-title">Infographics</div>
-
-  <div class="ig-tab-row">
-    <button class="ig-tab active" onclick="switchIgTab(this, 'crp-panel')">Country Risk Premium Heatmap</button>
-    <button class="ig-tab" onclick="switchIgTab(this, 'coc-panel')">Cost of Capital by Industry</button>
-  </div>
-
-  <div id="crp-panel">
-    <div class="infographics-grid">
-
-      <div class="ig-map-header">
-        <h2>Country Risk Premium: World Heatmap</h2>
-        <p class="info-sub">April 2026 · 178 countries · Hover over any country for details</p>
-      </div>
-
-      <div class="ig-region-header">Country Risk Premium by Regions</div>
-
-      <div class="ig-map">
-        <div class="map-card">
-          <div id="mapWrap">
-            <p id="loading">Loading map…</p>
-          </div>
-          <div class="legend-wrap">
-            <span style="font-size:11px;color:#4a5568">Low risk</span>
-            <div style="flex:1;min-width:160px"><div class="grad-bar"></div></div>
-            <span style="font-size:11px;color:#4a5568">High risk</span>
-            <div class="no-data-pill"><div class="swatch" style="background:#c8c4bc"></div>No data</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ig-blocks">
-        <div class="region-grid">
-          <div class="region-box"><div class="region-name">World</div><div class="region-value">2.99%</div></div>
-          <div class="region-box"><div class="region-name">Asia</div><div class="region-value">2.28%</div></div>
-          <div class="region-box"><div class="region-name">Middle East</div><div class="region-value">6.08%</div></div>
-          <div class="region-box"><div class="region-name">Africa</div><div class="region-value">16.47%</div></div>
-          <div class="region-box"><div class="region-name">Eastern Europe &amp; Russia</div><div class="region-value">7.95%</div></div>
-          <div class="region-box"><div class="region-name">Western Europe</div><div class="region-value">1.47%</div></div>
-          <div class="region-box"><div class="region-name">North America</div><div class="region-value">0.97%</div></div>
-          <div class="region-box"><div class="region-name">Caribbean</div><div class="region-value">19.98%</div></div>
-          <div class="region-box"><div class="region-name">Central &amp; South America</div><div class="region-value">9.77%</div></div>
-          <div class="region-box"><div class="region-name">Australia &amp; New Zealand</div><div class="region-value">0.05%</div></div>
-        </div>
-      </div>
-
-      <div class="ig-map-footer">
-        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-          <a class="project-btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6817942" target="_blank">Open Methodology</a>
-          <a class="project-btn" href="#erp-model" onclick="goToModel();return false;">Go to Model</a>
-        </div>
-        <p style="font-style:italic; font-size:12px; color:var(--muted); margin:12px 0 0 0; max-width:560px;">
-          The India CRP shown here at 2.03% differs from the home page estimate at 3.65%. The home page uses Nifty 50 and the Nifty 10-Year G-Sec, a India-specific implied approach and the more precise estimate for India. The heatmap uses CDS spreads and global indices for cross-country comparability at scale.
-        </p>
-      </div>
-
-    </div>
-  </div>
-
-  <div id="coc-panel" style="display:none; padding: 0;">
-
-    <div style="padding-bottom: 16px;">
-      <h2 style="font-size: 20px; font-weight: 700; color: var(--accent); margin: 0 0 4px 0;">Cost of Capital by Industry</h2>
-      <p style="font-size: 13px; color: #4a5568; margin: 0;">April 2026 · 130 companies · ~55% of India's market capitalisation</p>
-    </div>
-
-    <div style="background: #fff; border-radius: 16px; padding: 28px 24px 20px 24px;">
-      <div style="height: 340px; position: relative;">
-        <canvas id="cocChart"></canvas>
-      </div>
-      <p style="margin: 14px 0 0 0; font-size: 12px; color: #4a5568;">Source: Cost of Capital India 2026</p>
-    </div>
-
-  </div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-  <script>
-    (function() {
-      const labels = [
-        ['FMCG'], ['Intelligence', 'Technology'], ['Pharma-', 'ceuticals'], ['Healthcare'],
-        ['Auto &', 'Parts'], ['Steel &', 'Metals'], ['Oil &', 'Gas'], ['Infra-', 'structure'],
-        ['Energy'], ['Defence'], ['Realty']
-      ];
-      const data = [11.7, 13.6, 11.9, 11.6, 11.3, 13.4, 11.7, 13.4, 11.7, 14.7, 13.3];
-
-      const ctx = document.getElementById('cocChart').getContext('2d');
-      new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: labels,
-          datasets: [{
-            data: data,
-            backgroundColor: '#0d1f4e',
-            borderRadius: 2,
-            barPercentage: 0.6,
-            categoryPercentage: 0.75,
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: { enabled: false },
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              border: { display: false },
-              ticks: {
-                color: '#1a2332',
-                font: { size: 11, family: 'Inter, sans-serif' },
-                maxRotation: 0,
-                minRotation: 0,
-              }
-            },
-            y: {
-              min: 0,
-              max: 16,
-              grid: {
-                color: 'rgba(0,0,0,0.08)',
-                lineWidth: 1,
-                drawTicks: false,
-              },
-              border: { display: false },
-              ticks: {
-                color: '#1a2332',
-                font: { size: 11, family: 'Inter, sans-serif' },
-                stepSize: 4,
-                padding: 8,
-                callback: v => v.toFixed(1) + '%'
-              }
-            }
-          },
-          layout: { padding: { top: 24 } }
-        },
-        plugins: [{
-          id: 'topLabels',
-          afterDatasetDraw(chart) {
-            const { ctx, data, scales: { x, y } } = chart;
-            ctx.save();
-            ctx.font = 'bold 11px Inter, sans-serif';
-            ctx.fillStyle = '#1a2332';
-            ctx.textAlign = 'center';
-            data.datasets[0].data.forEach((val, i) => {
-              const xPos = x.getPixelForValue(i);
-              const yPos = y.getPixelForValue(val) - 7;
-              ctx.fillText(val.toFixed(1) + '%', xPos, yPos);
-            });
-            ctx.restore();
-          }
-        }]
-      });
-    })();
-  </script>
-
-
-  <div id="tip"></div>
-
-</section>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jay Prakash</title>
+<meta name="description" content="Independent research on India's cost of capital and equity risk premiums, with valuation reports on listed companies."><meta name="theme-color" content="#ffffff"><link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300&display=swap" rel="stylesheet"><style>:root{--bg:#fff;--ink:#0B0B0C;--mute:#8A8A8E;--line:#E4E4E7;--sig:#FF3B1F;--f:'Geist',system-ui,sans-serif;--m:'Geist Mono',ui-monospace,monospace;--w:clamp(250px,min(44vw,66vh),600px);}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:8px;z-index:99;background:#fff;padding:4px 8px}
+header{position:fixed;inset:0 0 auto 0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:30;background:linear-gradient(#fff 70%,rgba(255,255,255,0))}
+.ctr{font:500 13px var(--m);color:var(--sig);margin-right:16px}.brand{font-weight:600;font-size:15px;letter-spacing:-.01em}
+nav{display:flex;gap:6px;font:400 12px var(--m)}nav a{padding:6px 11px;border:1px solid transparent;border-radius:99px;color:var(--mute);transition:.2s}nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);border-color:var(--ink)}
+.bar{position:fixed;inset:auto 0 0 0;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:400 11px var(--m);color:var(--mute);z-index:30;background:linear-gradient(rgba(255,255,255,0),#fff 40%)}
+.view{position:fixed;left:0;right:0;top:64px;bottom:44px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}.view.on{opacity:1;visibility:visible;transition:opacity .35s}
+/* work */
+#v-work{overflow:hidden;display:grid;place-items:center}
+.stage{perspective:2400px;width:100%;height:calc(var(--w)*.72 + 40px);position:relative;display:grid;place-items:center;margin-top:-6vh}
+.prism{position:relative;width:var(--w);height:calc(var(--w)*.72);transform-style:preserve-3d;transform:translateZ(calc(var(--r,600px)*-1)) rotateY(calc(var(--cur,0)*var(--ang,45deg)*-1));transition:transform 1.05s cubic-bezier(.7,0,.2,1)}
+.f{position:absolute;inset:0;background:#fff;border:1px solid var(--ink);transform:rotateY(calc(var(--i)*var(--ang,45deg))) translateZ(var(--r,600px));backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden;opacity:.22;transition:opacity .8s;cursor:pointer}
+.f.on{opacity:1}
+.fh{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--ink);font:400 10.5px var(--m);text-transform:uppercase;letter-spacing:.04em;background:#fff;z-index:1}.fh b{font-weight:500}.fh i{font-style:normal;color:var(--mute)}.f.m .fh i{color:var(--sig)}
+.f img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;display:block}.f img.full{object-fit:contain;background:#fff}
+.tf{flex:1;padding:clamp(12px,2.2vw,26px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tf .tl{font:400 11px var(--m);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0}
+.tf .bg{font:300 clamp(48px,min(9vw,13vh),118px)/.95 'Newsreader',Georgia,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}
+.tf .ts{margin:0;color:var(--mute);font-size:clamp(11px,1.5vh,13px);max-width:46ch}
+.row2{display:flex;gap:clamp(16px,3vw,40px);margin-top:8px}.row2 b{display:block;font:300 clamp(22px,min(3vw,4.6vh),38px)/1 'Newsreader',Georgia,serif;letter-spacing:-.02em}.row2 span{font-size:clamp(10px,1.4vh,12px);color:var(--mute);display:block;max-width:20ch}
+.list{position:absolute;left:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;z-index:5}
+.list button{all:unset;cursor:pointer;display:flex;gap:12px;font:400 12px var(--m);color:var(--mute);padding:5px 0;transition:color .2s}.list button b{font-weight:400;color:inherit}.list button:hover{color:var(--ink)}.list button.on{color:var(--ink)}.list button.on b{color:var(--sig)}
+.cap{position:absolute;left:0;right:0;bottom:3.5vh;text-align:center;z-index:5}
+.cap h2{font:500 clamp(18px,2.6vh,26px)/1.15 var(--f);letter-spacing:-.02em;margin:0 0 4px}.cap p{margin:0 0 10px;font:400 11px var(--m);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.cap a{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:6px 16px;font:400 12px var(--m);transition:.2s}.cap a:hover{background:var(--ink);color:#fff}
+.hint{position:absolute;right:28px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font:400 11px var(--m);color:var(--mute);margin:0}
+/* inner views */
+.in{max-width:1080px;margin:0 auto;padding:36px 28px 80px}
+.in h1{font:300 clamp(34px,5vw,64px)/1 'Newsreader',Georgia,serif;letter-spacing:-.03em;margin:0 0 8px}.in .sub{color:var(--mute);margin:0 0 28px;font:400 12px var(--m)}
+.rowl{display:grid;grid-template-columns:48px 1fr auto;gap:24px;padding:22px 0;border-top:1px solid var(--line);align-items:start;transition:background .3s}.rowl:last-of-type{border-bottom:1px solid var(--line)}.rowl>span{font:400 12px var(--m);color:var(--sig);padding-top:5px}.rowl h3{font:500 21px/1.2 var(--f);letter-spacing:-.015em;margin:0 0 6px}.rowl p{margin:0;color:var(--mute);max-width:62ch}.rowl em{font:400 12px var(--m);font-style:normal;padding-top:5px}.rowl:hover h3{color:var(--sig)}
+.flash{animation:fl 1.4s ease 2}@keyframes fl{50%{background:#FFE9E4}}
+.tabs{display:flex;gap:8px;margin-bottom:18px;align-items:center}.ig-tab{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:7px 16px;font:400 12px var(--m);cursor:pointer}.ig-tab.active{border-color:var(--ink);color:var(--ink)}.sortb{margin-left:auto}
+.dh{font:500 20px var(--f);margin:0 0 2px}.s{color:var(--mute);font-size:13px;margin:0 0 16px}
+.mapcard{background:#16181B;border-radius:14px;padding:12px 12px 14px}#mapWrap{background:#16181B;border-radius:8px;overflow:hidden}#mapWrap svg rect{fill:#16181B}#mapWrap .country{stroke:rgba(14,15,17,.95)}#loading{padding:60px;text-align:center;color:#9A9DA3;font-size:13px}
+.legend{display:flex;gap:12px;align-items:center;margin-top:12px;font:400 11px var(--m);color:#9A9DA3}.grad{flex:1;min-width:140px;height:7px;border-radius:4px;background:linear-gradient(to right,#006d2c,#31a354,#ffff99,#fecc5c,#fd8d3c,#f03b20,#800000)}.nd{display:inline-block;width:10px;height:10px;background:#A9A9A2;margin-right:6px}
+.regions{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:48px}.regions li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.regions b{font-weight:500;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--mute);max-width:640px;margin:18px 0 0}.cbox{height:340px;position:relative}
+.btn{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:8px 18px;font:400 12px var(--m);background:none;color:var(--ink);cursor:pointer;margin:0 8px 8px 0;transition:.2s}.btn:hover{background:var(--ink);color:#fff}.btn.fill{background:var(--ink);color:#fff}.btn.fill:hover{background:var(--sig);border-color:var(--sig)}
+#tip{display:none;position:fixed;background:#fff;border:1px solid var(--ink);padding:9px 13px;font-size:12px;pointer-events:none;z-index:99;line-height:1.7;min-width:140px}#tip strong{font-size:14px;color:var(--sig)}#tip .badge{color:var(--mute)}
+.stmt{font:300 clamp(28px,4.4vw,56px)/1.08 'Newsreader',Georgia,serif;letter-spacing:-.03em;max-width:22ch;margin:0 0 20px}.lede{color:var(--mute);max-width:56ch;margin:0 0 28px}.mail{font:300 clamp(24px,4vw,48px)/1.1 'Newsreader',Georgia,serif;letter-spacing:-.02em;border-bottom:2px solid var(--sig);display:inline-block;margin:6px 0 20px}
+@media(max-width:860px){nav{gap:0;font-size:11px}nav a{padding:5px 7px}.ctr{margin-right:0;font-size:12px}.list,.hint{display:none}header{padding:0 16px}nav a{padding:5px 8px}.brand{display:none}.bar{padding:0 16px}#hint2{display:none}.in{padding:24px 18px 80px}.regions{grid-template-columns:1fr}.rowl{grid-template-columns:32px 1fr}.rowl em{grid-column:2}.stage{margin-top:-10vh}}
+@media(prefers-reduced-motion:reduce){.prism{transition-duration:.01s}.view{transition:none}.flash{animation:none}}
+
+.tf .bg.t{font-size:clamp(28px,min(4.4vw,7vh),60px);line-height:1.02;letter-spacing:-.03em}
+.tf .bg.t.h{font-size:clamp(20px,min(3.2vw,5vh),40px);line-height:1.08;letter-spacing:-.025em}
+.list .g{font:400 10px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--sig);margin:10px 0 2px}.list .g:first-child{margin-top:0}.list button.st span::after{content:" ★";color:var(--sig)}
+@media(max-width:860px){nav{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav::-webkit-scrollbar{display:none}header>div{flex:none}}
+</style></head><body>
+<a class="skip" href="#stage">skip to work</a>
+<header><div style="display:flex;align-items:center"><span class="ctr" id="ctr">001</span><a class="brand" href="#work">Jay Prakash</a></div>
+<nav id="nav"><a href="RESUME JAYPRAKASH 2026.pdf" target="_blank" rel="noopener">resume ↗</a><a href="#work" data-v="work">personal projects</a><a href="#data" data-v="data">infographics</a><a href="#models" data-v="models">wacc tools</a><a href="#about" data-v="about">contact</a><a href="https://www.linkedin.com/in/jayprak4sh" target="_blank" rel="noopener">linkedin ↗</a></nav></header>
+<main>
+<section class="view on" id="v-work" aria-label="Selected work"><h1 style="position:absolute;left:-999px">Jay Prakash</h1>
+<aside class="list" id="list"><span class="g">Hero</span><button><b>01</b><span>Intro</span></button><button><b>02</b><span>Implied ERP, S&amp;P 500</span></button><button><b>03</b><span>Country Risk Premium, India</span></button><span class="g">Reports</span><button class="st"><b>04</b><span>Cost of Capital India 2026</span></button><button class="st"><b>05</b><span>Sun Pharma × Organon</span></button><button><b>06</b><span>Cost of Capital India 2025</span></button><button><b>07</b><span>Page Industries</span></button><span class="g">Writings</span><button><b>08</b><span>Global ERP &amp; CRP Methodology</span></button><button><b>09</b><span>APAC Country Risk Premium</span></button></aside><div class="stage" id="stage"><div class="prism" id="prism"><a class="f" href="RESUME JAYPRAKASH 2026.pdf" target="_blank" rel="noopener" data-title="Jay Prakash" data-meta="Resume · 2026" data-href="RESUME JAYPRAKASH 2026.pdf"><span class="fh"><b>01</b><i>Intro</i></span><div class="tf"><p class="tl">Jay Prakash</p><div class="bg t h">I like to build models, measure value, and tell the story behind the numbers.</div><p class="ts">Independent research on India's cost of capital and equity risk premiums, plus valuation reports on listed companies.</p></div></a><a class="f m" href="SP500 Implied ERP and Valuation.xlsx" download data-dl="1" data-title="Implied ERP of S&amp;P 500" data-meta="Monthly update · October 2026 · Excel calculator" data-href="SP500 Implied ERP and Valuation.xlsx"><span class="fh"><b>02</b><i>Implied ERP</i></span><div class="tf"><p class="tl">Implied ERP of S&amp;P 500 · October 2026</p><div class="bg">3.48%</div><p class="ts">Trailing 12 months EPS, with average payout last 10 years</p><div class="row2"><div><b>6.16%</b><span>Average CF yield last 10 years</span></div><div><b>3.71%</b><span>Trailing 12 month cash yield</span></div></div></div></a><a class="f " href="APAC Country Risk Premium.pdf" target="_blank" rel="noopener" data-title="Country Risk Premium, India" data-meta="India · Nifty 50 vs 10-Year G-Sec · Source: APAC CRP" data-href="APAC Country Risk Premium.pdf"><span class="fh"><b>03</b><i>Country Risk</i></span><div class="tf"><p class="tl">India · Country Risk Premium</p><div class="bg">3.65%</div><p class="ts">Nifty 50, with Nifty 10-Year benchmark G-Sec.</p><p class="ts">Source: APAC CRP</p></div></a><a class="f m" href="WACC India 2026.pdf" target="_blank" rel="noopener" data-title="Cost of Capital India 2026" data-meta="Report · 2nd edition · 2026 · 130 companies" data-href="WACC India 2026.pdf"><span class="fh"><b>04</b><i>Featured report</i></span><img class="" src="cover-2026.png" alt="Cost of Capital India 2026 cover"></a><a class="f m" href="Sunpharma and OGN merger_finaldeck.pdf" target="_blank" rel="noopener" data-title="Sun Pharma’s acquisition of Organon &amp; Co." data-meta="Report · M&amp;A analysis · Oct 2026 · DCF &amp; comps, deal IRR vs WACC, EPS accretion, price ceiling" data-href="Sunpharma and OGN merger_finaldeck.pdf"><span class="fh"><b>05</b><i>Featured report</i></span><img class="full" src="sunpharma-slide1.jpg" alt="First slide of the Sun Pharma and Organon M&amp;A deck"></a><a class="f " href="Cost of Capital India - march.pdf" target="_blank" rel="noopener" data-title="Cost of Capital India 2025" data-meta="Report · 1st edition · 2025 · 187 companies" data-href="Cost of Capital India - march.pdf"><span class="fh"><b>06</b><i>Report</i></span><img class="" src="cover-2025.png" alt="Cost of Capital India 2025 cover"></a><a class="f " href="Page industries valuation report.pdf" target="_blank" rel="noopener" data-title="Page Industries Ltd." data-meta="Report · Equity valuation · Nov 2025 · DCF (two terminal methods), peer P/E · heavily overvalued" data-href="Page industries valuation report.pdf"><span class="fh"><b>07</b><i>Report</i></span><img class="" src="page-cover.jpg" alt="Cover of the Page Industries valuation report"></a><a class="f " href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6817942" target="_blank" rel="noopener" data-title="Global ERP &amp; CRP Methodology" data-meta="Paper · SSRN" data-href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6817942"><span class="fh"><b>08</b><i>Writings</i></span><div class="tf"><p class="tl">Paper · SSRN</p><div class="bg t">Global ERP &amp; CRP Methodology</div><p class="ts">The methodology behind the global equity risk premium and country risk premium estimates.</p></div></a><a class="f " href="APAC Country Risk Premium.pdf" target="_blank" rel="noopener" data-title="APAC Country Risk Premium" data-meta="Paper" data-href="APAC Country Risk Premium.pdf"><span class="fh"><b>09</b><i>Writings</i></span><div class="tf"><p class="tl">Paper</p><div class="bg t">APAC Country Risk Premium</div><p class="ts">A paper on country risk premiums across Asia-Pacific.</p></div></a></div></div>
+<div class="cap"><h2 id="ct"></h2><p id="cm"></p><a id="ca" href="#">Open ↗</a></div><p class="hint">Scroll, swipe or use the arrow keys. Click the front face to open.</p></section>
+<section class="view" id="v-data"><div class="in"><h1>Infographics</h1><p class="sub">Annual figures, April 2026</p>
+<div class="tabs"><button class="ig-tab active" onclick="switchIgTab(this,'crp-panel')">country risk heatmap</button><button class="ig-tab" onclick="switchIgTab(this,'coc-panel')">cost of capital by industry</button></div>
+<div id="crp-panel"><p class="dh">Country Risk Premium: World Heatmap</p><p class="s">178 countries. Hover over any country for details.</p>
+<div class="mapcard"><div id="mapWrap"><p id="loading">Loading map…</p></div><div class="legend"><span>Low risk</span><div class="grad"></div><span>High risk</span><span><i class="nd"></i>No data</span></div></div>
+<p class="dh" style="margin-top:28px;font-size:16px">Country Risk Premium by region</p><ul class="regions"><li><span>World</span><b>2.99%</b></li><li><span>Asia</span><b>2.28%</b></li><li><span>Middle East</span><b>6.08%</b></li><li><span>Africa</span><b>16.47%</b></li><li><span>Eastern Europe &amp; Russia</span><b>7.95%</b></li><li><span>Western Europe</span><b>1.47%</b></li><li><span>North America</span><b>0.97%</b></li><li><span>Caribbean</span><b>19.98%</b></li><li><span>Central &amp; South America</span><b>9.77%</b></li><li><span>Australia &amp; New Zealand</span><b>0.05%</b></li></ul>
+<p style="margin:20px 0 0"><a class="btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6817942" target="_blank" rel="noopener">Open methodology</a><a class="btn" href="#models" onclick="goToModel();return false;">Go to model</a></p>
+<p class="note">The India CRP here is 2.03%, against 3.65% for India on the work page. The 3.65% uses Nifty 50 and the Nifty 10-Year G-Sec, an India-specific implied approach and the more precise estimate for India. The heatmap uses CDS spreads and global indices for cross-country comparability at scale.</p></div>
+<div id="coc-panel" style="display:none"><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div><p class="dh">Cost of Capital by Industry</p><p class="s">130 companies, ~55% of India's market capitalisation</p></div><button class="ig-tab sortb" id="sortb">Sort high to low</button></div><div class="cbox"><canvas id="cocChart" role="img" aria-label="Bar chart of cost of capital by industry"></canvas></div><p class="note">Hover a bar for the exact figure. Source: Cost of Capital India 2026</p></div></div></section>
+<section class="view" id="v-models"><div class="in"><h1>WACC Tools</h1><p class="sub">Open Excel tools, free to download</p><a class="rowl" href="Risk-Free Rate Calculator.xlsx" download><span>01</span><div><h3>Risk-Free Rate Estimation Engine</h3><p>Country-specific risk-free rates from 10-year government bond yields, sovereign CDS spreads and rating-based default spreads (Damodaran framework).</p></div><em>download ↓</em></a><a class="rowl" href="Global Equity Risk Premium Estimation.xlsx" download id="erp-model"><span>02</span><div><h3>Global ERP &amp; CRP Estimation Model</h3><p>Sovereign default spreads, country risk premiums and equity risk premiums for 180+ countries, using CDS data, credit ratings, PRS scores and market volatility.</p></div><em>download ↓</em></a><a class="rowl" href="Bottom Beta Estimation - India.xlsx" download><span>03</span><div><h3>Bottom-Up Beta, Indian Companies</h3><p>Unlevered industry beta from Damodaran sector data, re-levered to company beta for cleaner cost of equity.</p></div><em>download ↓</em></a></div></section>
+<section class="view" id="v-about"><div class="in"><h1>Contact</h1><p class="sub">Jay Prakash</p><p class="stmt">Let's talk.</p><p class="lede">Open to discussing finance, valuation, or opportunities.</p>
+<a class="mail" href="mailto:jayprak4sh@gmail.com">jayprak4sh@gmail.com</a><div><button class="btn fill" id="cp">Copy email</button><a class="btn" href="https://www.linkedin.com/in/jayprak4sh" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="RESUME JAYPRAKASH 2026.pdf" target="_blank" rel="noopener">Resume</a></div></div></section>
+</main>
+<footer class="bar"><span id="xy">x0 y0</span><span id="hint2">© <script>document.write(new Date().getFullYear())</script> Jay Prakash</span><span id="clk"></span></footer><div id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 
 <script>
 
@@ -1196,15 +220,15 @@ function getColor(crp) {
 
 const wrap = document.getElementById('mapWrap');
 const W = wrap.clientWidth || 760;
-const H = Math.round(W * 0.42);
+const H = Math.round(W * 0.52);
 wrap.style.height = H + 'px';
 
 const svg = d3.select('#mapWrap').append('svg')
   .attr('width','100%').attr('viewBox',`0 0 ${W} ${H}`);
 
-svg.append('rect').attr('width',W).attr('height',H).attr('fill','#c8d8ec');
+svg.append('rect').attr('width',W).attr('height',H).attr('fill','#16181B');
 
-const proj = d3.geoNaturalEarth1().scale(W/6.1).translate([W/2, H/2]);
+const proj = d3.geoNaturalEarth1().fitExtent([[4,4],[W-4,H-4]],{type:'Sphere'});
 const pathGen = d3.geoPath(proj);
 const tip = document.getElementById('tip');
 
@@ -1218,7 +242,7 @@ d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(w
     .attr('d', pathGen)
     .attr('fill', d => {
       const info = byId[+d.id];
-      return info ? getColor(info.crp) : '#c8c4bc';
+      return info ? getColor(info.crp) : '#A9A9A2';
     })
     .attr('stroke','rgba(255,255,255,0.6)')
     .attr('stroke-width', 0.35)
@@ -1231,7 +255,7 @@ d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(w
         const bar = `<div style="width:100%;height:5px;border-radius:3px;margin-top:6px;background:${getColor(info.crp)}"></div>`;
         tip.innerHTML = `<strong>${info.name}</strong><br>
           <span class="badge">${info.region}</span><br>
-          CRP: <strong style="color:#0066ff">${info.crp.toFixed(2)}%</strong>${bar}`;
+          CRP: <strong style="color:var(--sig)">${info.crp.toFixed(2)}%</strong>${bar}`;
       } else {
         tip.innerHTML = '<em style="color:#888">No data</em>';
       }
@@ -1249,144 +273,43 @@ d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(w
   document.getElementById('loading').textContent = 'Map could not load. Check internet connection.';
 });
 
-function switchIgTab(btn, panelId) {
-  document.querySelectorAll('.ig-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('crp-panel').style.display = panelId === 'crp-panel' ? '' : 'none';
-  document.getElementById('coc-panel').style.display = panelId === 'coc-panel' ? '' : 'none';
-}
-
 </script>
+<script>(function(){
+var $=function(i){return document.getElementById(i)},faces=[].slice.call(document.querySelectorAll('.f')),N=faces.length,cur=0,lock=false,view='work',prism=$('prism');
+function idx(){return((cur%N)+N)%N}
+function render(){prism.style.setProperty('--cur',cur);var k=idx();faces.forEach(function(f,i){f.classList.toggle('on',i===k)});
+ document.querySelectorAll('#list button').forEach(function(b,i){b.classList.toggle('on',i===k)});
+ var f=faces[k],a=$('ca');$('ct').textContent=f.dataset.title;$('cm').textContent=f.dataset.meta;a.href=f.dataset.href;a.textContent=f.dataset.dl?'Download ↓':'Open ↗';
+ if(f.dataset.dl){a.setAttribute('download','');a.removeAttribute('target')}else{a.removeAttribute('download');a.target='_blank'}
+ $('ctr').textContent=view==='work'?String(k+1).padStart(3,'0'):'000';navOn()}
+function step(d){cur+=d;render()}
+function goTo(i){var d=i-idx();if(d>N/2)d-=N;if(d<-N/2)d+=N;cur+=d;render()}
+faces.forEach(function(f,i){f.style.setProperty('--i',i);f.addEventListener('click',function(e){if(i!==idx()){e.preventDefault();goTo(i)}})});
+document.querySelectorAll('#list button').forEach(function(b,i){b.onclick=function(){goTo(i)}});
+addEventListener('wheel',function(e){if(view!=='work'||lock)return;var d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<16)return;lock=true;step(d>0?1:-1);setTimeout(function(){lock=false},800)},{passive:true});
+addEventListener('keydown',function(e){if(view!=='work')return;if(e.key==='ArrowRight'||e.key==='ArrowDown')step(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')step(-1)});
+var tx=0;addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(view!=='work')return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1)});
+/* views */
+var views=['work','data','models','about'];
+function navOn(){var k=view;document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===k)})}
+function show(v){if(views.indexOf(v)<0)v='work';view=v;views.forEach(function(n){$('v-'+n).classList.toggle('on',n===v)});navOn();$('ctr').textContent=v==='work'?String(idx()+1).padStart(3,'0'):'000';if(v==='data'&&chart&&$('coc-panel').style.display!=='none'){chart.reset();chart.update()}}
 
-    <!-- ── WACC TOOLS ────────────────────────────────────── -->
-    <section id="wacc-tools" class="projects-section" aria-labelledby="wacc-tools-title">
-      <div class="projects-left" id="wacc-tools-title">WACC Tools</div>
-      <div class="projects-sub"></div>
-
-      <div style="margin-top: 48px;">
-
-        <!-- 1. Risk-Free Rate Estimation Engine -->
-        <div class="project-item">
-          <h3>Risk-Free Rate Estimation Engine</h3>
-          <div class="desc">Automated Excel model that estimates country-specific risk-free rates (RFRs) using real-time 10-year government bond yields, sovereign CDS spreads, and rating-based default spread proxies (Damodaran framework). Includes methodology &amp; full data sheets.</div>
-          <div style="display:flex; gap:12px; margin-bottom:10px;">
-            <a class="project-btn" href="Risk-Free Rate Calculator.xlsx" download>View Model</a>
-          </div>
-        </div>
-
-        <!-- 2. Global ERP & CRP Estimation Model -->
-        <div class="project-item" id="erp-model">
-          <h3>Global Equity Risk Premium (ERP) &amp; Country Risk Premium (CRP) Estimation Model</h3>
-          <div class="desc">Model estimating sovereign default spreads, country risk premiums, and equity risk premiums for 180+ countries using CDS data, credit ratings, PRS scores, and market volatility. Includes GDP-weighted regional benchmarks and automated outputs for valuation models.</div>
-          <div style="display:flex; gap:12px; margin-bottom:10px;">
-            <a class="project-btn" href="Global Equity Risk Premium Estimation.xlsx" download>View Model</a>
-          </div>
-        </div>
-
-        <!-- 3. Bottom-Up Beta Estimation for Indian Companies -->
-        <div class="project-item">
-          <h3>Bottom-Up Beta Estimation for Indian Companies</h3>
-          <div class="desc">Bottom-up beta engine for Indian companies using sector data from Prof. Damodaran, deriving unlevered industry beta and re-levered company beta for cleaner cost of equity estimates.</div>
-          <div style="display:flex; gap:12px; margin-bottom:10px;">
-            <a class="project-btn" href="Bottom Beta Estimation - India.xlsx" download>View Model</a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-<div style="border-top:1px solid rgba(0,102,255,.12); margin:0 0 72px 0;"></div>
-    <!-- ── CONTACT ───────────────────────────────────────── -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="left" id="contact-title">Contact</div>
-      <div class="right">
-        <p style="color:var(--muted); margin-top:0;">The quickest way to reach me is through mail, i'm always happy to connect and have a chat about finance, valuation or any possible opportunities:</p>
-        <p><a href="mailto:jayprak4sh@gmail.com" style="color:var(--accent); font-weight:600;">jayprak4sh@gmail.com</a></p>
-      </div>
-    </section>
-
-    <footer>
-      © <span id="yr"></span> Jay Prakash
-    </footer>
-
-  </div>
-
-  <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
-
-    // Go to Model — center in viewport + flicker
-    function goToModel() {
-      const el = document.getElementById('erp-model');
-      if (!el) return;
-      const elRect = el.getBoundingClientRect();
-      const elCenter = elRect.top + window.scrollY + elRect.height / 2;
-      const targetY = elCenter - window.innerHeight / 2;
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-      setTimeout(() => {
-        el.classList.remove('erp-flicker');
-        void el.offsetWidth;
-        el.classList.add('erp-flicker');
-        el.addEventListener('animationend', () => el.classList.remove('erp-flicker'), { once: true });
-      }, 600);
-    }
-
-    // Featured card: toggle previous edition
-    function togglePrevEdition() {
-      const prev = document.getElementById('prev-edition');
-      prev.classList.toggle('open');
-    }
-
-    // PDF inline viewer
-    function togglePDF(id, btn) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      document.querySelectorAll('.pdf-viewer').forEach(v => { if (v.id !== id) v.style.display = 'none'; });
-      document.querySelectorAll('.project-btn').forEach(b => { if (b.textContent === 'Hide PDF') b.textContent = 'View Here'; });
-
-      if (el.style.display === 'block') {
-        el.style.display = 'none';
-        btn.textContent  = 'View Here';
-      } else {
-        el.style.display = 'block';
-        btn.textContent  = 'Hide PDF';
-        setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
-      }
-    }
-
-    // Smooth scroll for nav anchors
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        const href = a.getAttribute('href');
-        if (!href || href === '#') return;
-        const el = document.querySelector(href);
-        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      });
-    });
-  </script>
-
-  <!-- Renders page 1 of each Personal Projects PDF as its cover image -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    (function () {
-      if (!window.pdfjsLib) return;
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-      document.querySelectorAll('canvas[data-pdf]').forEach(function (canvas) {
-        pdfjsLib.getDocument(encodeURI(canvas.dataset.pdf)).promise
-          .then(function (pdf) { return pdf.getPage(1); })
-          .then(function (page) {
-            var base = page.getViewport({ scale: 1 });
-            var viewport = page.getViewport({ scale: 1100 / base.width });
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            return page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport }).promise;
-          })
-          .catch(function () {
-            canvas.style.display = 'none';
-          });
-      });
-    })();
-  </script>
-</body>
-</html>
+addEventListener('hashchange',function(){show(location.hash.slice(1))});show(location.hash.slice(1));
+window.goToModel=function(){location.hash='models';setTimeout(function(){var el=$('erp-model');el.scrollIntoView({block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')},450)};
+/* readouts */
+addEventListener('mousemove',function(e){$('xy').textContent='x'+e.clientX+' y'+e.clientY},{passive:true});
+function clk(){$('clk').textContent='India Standard Time, '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour12:false})+' (GMT+5:30)'}clk();setInterval(clk,1000);
+/* chart */
+var names=['FMCG','Intelligence Technology','Pharmaceuticals','Healthcare','Auto & Parts','Steel & Metals','Oil & Gas','Infrastructure','Energy','Defence','Realty'],short=[['FMCG'],['Intelligence','Technology'],['Pharma-','ceuticals'],['Healthcare'],['Auto &','Parts'],['Steel &','Metals'],['Oil &','Gas'],['Infra-','structure'],['Energy'],['Defence'],['Realty']],vals=[11.7,13.6,11.9,11.6,11.3,13.4,11.7,13.4,11.7,14.7,13.3],order=vals.map(function(_,i){return i}),sorted=false,chart=null;
+var lp={id:'vals',afterDatasetsDraw:function(c){var x=c.scales.x,y=c.scales.y,g=c.ctx;g.save();g.font='500 11px Geist Mono, monospace';g.fillStyle='#0B0B0C';g.textAlign='center';c.data.datasets[0].data.forEach(function(v,i){g.fillText(v.toFixed(1)+'%',x.getPixelForValue(i),y.getPixelForValue(v)-8)});g.restore()}};
+function initChart(){if(chart||!window.Chart)return;chart=new Chart($('cocChart').getContext('2d'),{type:'bar',data:{labels:order.map(function(i){return short[i]}),datasets:[{data:order.map(function(i){return vals[i]}),backgroundColor:'#0B0B0C',hoverBackgroundColor:'#FF3B1F',borderRadius:0,barPercentage:.62,categoryPercentage:.8}]},
+ options:{responsive:true,maintainAspectRatio:false,animation:{duration:900,easing:'easeOutQuart'},layout:{padding:{top:28}},interaction:{mode:'index',intersect:false},
+ plugins:{legend:{display:false},tooltip:{yAlign:'bottom',caretPadding:40,backgroundColor:'#0B0B0C',titleColor:'#fff',bodyColor:'#fff',padding:12,cornerRadius:0,displayColors:false,titleFont:{family:'Geist',weight:'600',size:13},bodyFont:{family:'Geist Mono',size:12},callbacks:{title:function(it){return names[order[it[0].dataIndex]]},label:function(it){return 'Cost of capital: '+it.parsed.y.toFixed(1)+'%'}}}},
+ scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#8A8A8E',font:{family:'Geist Mono',size:10},maxRotation:0,minRotation:0}},y:{min:0,max:16,border:{display:false},grid:{color:'#E4E4E7',drawTicks:false},title:{display:true,text:'Cost of capital (%)',color:'#8A8A8E',font:{family:'Geist Mono',size:11}},ticks:{color:'#8A8A8E',stepSize:4,padding:8,font:{family:'Geist Mono',size:10},callback:function(v){return v+'%'}}}}},plugins:[lp]})}
+$('sortb').onclick=function(){sorted=!sorted;order=vals.map(function(_,i){return i});if(sorted)order.sort(function(a,b){return vals[b]-vals[a]});this.textContent=sorted?'Original order':'Sort high to low';chart.data.labels=order.map(function(i){return short[i]});chart.data.datasets[0].data=order.map(function(i){return vals[i]});chart.update()};
+window.switchIgTab=function(btn,id){document.querySelectorAll('.ig-tab:not(.sortb)').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');$('crp-panel').style.display=id==='crp-panel'?'':'none';$('coc-panel').style.display=id==='coc-panel'?'':'none';if(id==='coc-panel')initChart()};
+$('cp').onclick=function(){var b=this,m='jayprak4sh@gmail.com',d=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)};if(navigator.clipboard)navigator.clipboard.writeText(m).then(d,d);else d()};
+function geo(){var w=faces[0].offsetWidth;prism.style.setProperty('--ang',(360/N)+'deg');prism.style.setProperty('--r',(w/2/Math.tan(Math.PI/N))+'px')}geo();addEventListener('resize',geo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(geo);
+render();
+})();
+</script></body></html>
