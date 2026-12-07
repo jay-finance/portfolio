@@ -50,43 +50,63 @@ nav{display:flex;gap:6px;font:400 12px var(--m)}nav a{padding:6px 11px;border:1p
 .tf .bg.t.h{font-size:clamp(20px,min(3.2vw,5vh),40px);line-height:1.08;letter-spacing:-.025em}
 .list .g{font:400 10px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--sig);margin:10px 0 2px}.list .g:first-child{margin-top:0}.list button.st span::after{content:" ★";color:var(--sig)}
 @media(max-width:860px){nav{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav::-webkit-scrollbar{display:none}header>div{flex:none}}
-</style><style>
-@media (max-width:860px), (max-height:500px) and (pointer:coarse){
-  :root{--w:min(76vw,330px);--ch:clamp(270px,calc(100vh - 340px),420px)}
-  @supports (height:100dvh){:root{--ch:clamp(270px,calc(100dvh - 310px),420px)}}
-  header{height:calc(120px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;background:#fff}
-  .brand{display:block;font-size:17px}
-  .ctr,.bar,.list,.hint{display:none}
-  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;overflow:visible;font-size:11px}
-  nav a{padding:7px 2px;text-align:center;border-color:var(--line)}
-  .view{top:calc(120px + env(safe-area-inset-top,0px));bottom:0}
 
-  /* small 3D prism */
-  #v-work{display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto}
-  .stage{flex:none;height:calc(var(--ch) + 24px);margin:auto 0 0;perspective:1400px;touch-action:pan-y}
-  .prism{height:var(--ch)}
-  .tf{padding:16px;gap:8px}
-  .tf .bg{font-size:60px}
-  .tf .bg.t{font-size:32px}
-  .tf .bg.t.h{font-size:26px;line-height:1.15}
-  .tf .ts{font-size:12.5px}
-  .row2 b{font-size:26px}
-  .row2 span{font-size:11px}
-  .cap{position:static;flex:none;margin:0 0 auto;padding:6px 20px calc(14px + env(safe-area-inset-bottom,0px))}
-  .cap h2{font-size:17px}
-  .cap p{font-size:10px;margin-bottom:8px}
-  .cap a{padding:8px 22px}
-  .cap::after{content:"\2039  swipe to turn  \203A";display:block;white-space:pre;margin-top:10px;font:400 11px var(--m);color:var(--mute)}
-
-  /* infographics + contact */
-  .tabs{flex-wrap:wrap}
-  #mapWrap{height:auto!important}
-  #mapWrap svg{display:block;height:auto}
-  .legend{flex-wrap:wrap}
-  #coc-panel{overflow-x:auto}
-  .cbox{min-width:640px}
-  #tip{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  .mail{overflow-wrap:anywhere}
+html{-webkit-text-size-adjust:100%}a,button{-webkit-tap-highlight-color:transparent}
+.view{top:var(--hh,64px)}
+.mbl{display:none}
+@media(max-width:860px){
+:root{--bar:34px;--w:min(76vw,max(220px,calc((100vh - 360px)/1.1)),380px)}
+html,body{overscroll-behavior:none}
+header{height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 10px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header>div{padding:0 16px}
+.ctr{display:none}
+.brand{display:block;font-size:18px}
+nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding:0 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav a{flex:none;padding:8px 13px;font-size:12px;border:1px solid var(--line);color:var(--ink)}
+nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar{height:calc(var(--bar) + env(safe-area-inset-bottom));padding:0 16px env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line)}
+#xy{display:none}#hint2{display:block}
+.view{bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+.mbl{display:inline}.dsk{display:none}
+/* prism on phones */
+#v-work{display:flex;flex-direction:column;place-items:unset}
+.stage{order:1;flex:1;min-height:0;height:auto;width:100%;margin:0;perspective:1800px;touch-action:none}
+.prism{height:calc(var(--w)*1.1)}
+.f{border-radius:12px}
+.fh{padding:9px 12px}
+.tf{padding:18px 16px;justify-content:center}
+.tf .bg{font-size:clamp(46px,15vw,64px)}
+.tf .bg.t{font-size:clamp(24px,7vw,30px)}
+.tf .bg.t.h{font-size:clamp(21px,6.2vw,26px)}
+.tf .ts{font-size:12.5px;max-width:none}
+.row2{gap:20px}.row2 b{font-size:26px}.row2 span{font-size:11px;max-width:none}
+.cap{order:2;position:static;padding:4px 24px 10px}
+.cap h2{font-size:18px;margin-bottom:4px}
+.cap p{line-height:1.5;font-size:10.5px;margin-bottom:12px}
+.cap a{padding:10px 24px;font-size:13px;background:var(--ink);color:#fff}
+.list{display:flex;order:3;position:relative;left:auto;top:auto;transform:none;flex-direction:row;gap:6px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:100%;z-index:5}
+.list::-webkit-scrollbar{display:none}
+.list .g{display:none}
+.list button{flex:none;min-width:42px;justify-content:center;padding:9px 0;border:1px solid var(--line);border-radius:99px;color:var(--ink)}
+.list button span{display:none}
+.list button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list button.on b{color:#fff}
+.hint{display:block;order:4;position:static;transform:none;writing-mode:horizontal-tb;text-align:center;padding:0 16px 8px;font-size:11px}
+/* other pages */
+.in{padding:22px 16px 40px}
+.in h1{font-size:clamp(36px,11vw,48px)}
+.tabs{flex-wrap:wrap}.ig-tab{padding:8px 14px}.sortb{margin-left:0}
+.dh{font-size:18px}
+.mapcard{padding:10px 0 12px;border-radius:12px}
+#mapWrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+#mapWrap svg{min-width:720px;display:block}
+.legend{flex-wrap:wrap;gap:8px 12px;padding:0 12px}
+.cbox{height:440px}
+.btn{padding:11px 18px;font-size:13px}
+.rowl{grid-template-columns:30px 1fr;gap:6px 14px;padding:20px 0}.rowl h3{font-size:18px}.rowl em{grid-column:2;padding-top:4px;color:var(--ink)}
+.stmt{max-width:none}
+.mail{font-size:clamp(20px,6.4vw,30px);word-break:break-all}
+#tip{max-width:60vw}
 }
 </style></head><body>
 <a class="skip" href="#stage">skip to work</a>
@@ -95,15 +115,15 @@ nav{display:flex;gap:6px;font:400 12px var(--m)}nav a{padding:6px 11px;border:1p
 <main>
 <section class="view on" id="v-work" aria-label="Selected work"><h1 style="position:absolute;left:-999px">Jay Prakash</h1>
 <aside class="list" id="list"><span class="g">Hero</span><button><b>01</b><span>Intro</span></button><button><b>02</b><span>Implied ERP, S&amp;P 500</span></button><button><b>03</b><span>Country Risk Premium, India</span></button><span class="g">Reports</span><button class="st"><b>04</b><span>Cost of Capital India 2026</span></button><button class="st"><b>05</b><span>Sun Pharma × Organon</span></button><button><b>06</b><span>Cost of Capital India 2025</span></button><button><b>07</b><span>Page Industries</span></button><span class="g">Writings</span><button><b>08</b><span>Global ERP &amp; CRP Methodology</span></button><button><b>09</b><span>APAC Country Risk Premium</span></button></aside><div class="stage" id="stage"><div class="prism" id="prism"><a class="f" href="RESUME JAYPRAKASH 2026.pdf" target="_blank" rel="noopener" data-title="Jay Prakash" data-meta="Resume · 2026" data-href="RESUME JAYPRAKASH 2026.pdf"><span class="fh"><b>01</b><i>Intro</i></span><div class="tf"><p class="tl">Jay Prakash</p><div class="bg t h">I like to build models, measure value, and tell the story behind the numbers.</div><p class="ts">Independent research on India's cost of capital and equity risk premiums, plus valuation reports on listed companies.</p></div></a><a class="f m" href="SP500 Implied ERP and Valuation.xlsx" download data-dl="1" data-title="Implied ERP of S&amp;P 500" data-meta="Monthly update · October 2026 · Excel calculator" data-href="SP500 Implied ERP and Valuation.xlsx"><span class="fh"><b>02</b><i>Implied ERP</i></span><div class="tf"><p class="tl">Implied ERP of S&amp;P 500 · October 2026</p><div class="bg">3.48%</div><p class="ts">Trailing 12 months EPS, with average payout last 10 years</p><div class="row2"><div><b>6.16%</b><span>Average CF yield last 10 years</span></div><div><b>3.71%</b><span>Trailing 12 month cash yield</span></div></div></div></a><a class="f " href="APAC Country Risk Premium.pdf" target="_blank" rel="noopener" data-title="Country Risk Premium, India" data-meta="India · Nifty 50 vs 10-Year G-Sec · Source: APAC CRP" data-href="APAC Country Risk Premium.pdf"><span class="fh"><b>03</b><i>Country Risk</i></span><div class="tf"><p class="tl">India · Country Risk Premium</p><div class="bg">3.65%</div><p class="ts">Nifty 50, with Nifty 10-Year benchmark G-Sec.</p><p class="ts">Source: APAC CRP</p></div></a><a class="f m" href="WACC India 2026.pdf" target="_blank" rel="noopener" data-title="Cost of Capital India 2026" data-meta="Report · 2nd edition · 2026 · 130 companies" data-href="WACC India 2026.pdf"><span class="fh"><b>04</b><i>Featured report</i></span><img class="" src="cover-2026.png" alt="Cost of Capital India 2026 cover"></a><a class="f m" href="Sunpharma and OGN merger_finaldeck.pdf" target="_blank" rel="noopener" data-title="Sun Pharma’s acquisition of Organon &amp; Co." data-meta="Report · M&amp;A analysis · Oct 2026 · DCF &amp; comps, IRR Analysis, accretion / dilution" data-href="Sunpharma and OGN merger_finaldeck.pdf"><span class="fh"><b>05</b><i>Featured report</i></span><img class="full" data-pdf="Sunpharma and OGN merger_finaldeck.pdf" src="sunpharma-slide1.jpg" alt="First slide of the Sun Pharma and Organon M&amp;A deck"></a><a class="f " href="Cost of Capital India - march.pdf" target="_blank" rel="noopener" data-title="Cost of Capital India 2025" data-meta="Report · 1st edition · 2025 · 187 companies" data-href="Cost of Capital India - march.pdf"><span class="fh"><b>06</b><i>Report</i></span><img class="" src="cover-2025.png" alt="Cost of Capital India 2025 cover"></a><a class="f " href="Page industries valuation report.pdf" target="_blank" rel="noopener" data-title="Page Industries Ltd." data-meta="Report · Equity valuation · Nov 2025 · DCF (two terminal methods), peer P/E · heavily overvalued" data-href="Page industries valuation report.pdf"><span class="fh"><b>07</b><i>Report</i></span><img class="" data-pdf="Page industries valuation report.pdf" src="page-cover.jpg" alt="Cover of the Page Industries valuation report"></a><a class="f " href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6817942" target="_blank" rel="noopener" data-title="Global ERP &amp; CRP Methodology" data-meta="Paper · SSRN" data-href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6817942"><span class="fh"><b>08</b><i>Writings</i></span><div class="tf"><p class="tl">Paper · SSRN</p><div class="bg t">Global ERP &amp; CRP Methodology</div><p class="ts">The methodology behind the global equity risk premium and country risk premium estimates.</p></div></a><a class="f " href="APAC Country Risk Premium.pdf" target="_blank" rel="noopener" data-title="APAC Country Risk Premium" data-meta="Paper" data-href="APAC Country Risk Premium.pdf"><span class="fh"><b>09</b><i>Writings</i></span><div class="tf"><p class="tl">Paper</p><div class="bg t">APAC Country Risk Premium</div><p class="ts">A paper on country risk premiums across Asia-Pacific.</p></div></a></div></div>
-<div class="cap"><h2 id="ct"></h2><p id="cm"></p><a id="ca" href="#">Open ↗</a></div><p class="hint">Scroll, swipe or use the arrow keys. Click the front face to open.</p></section>
+<div class="cap"><h2 id="ct"></h2><p id="cm"></p><a id="ca" href="#">Open ↗</a></div><p class="hint"><span class="dsk">Scroll, swipe or use the arrow keys. Click</span><span class="mbl">Swipe to rotate, or tap a number. Tap</span> the front face to open.</p></section>
 <section class="view" id="v-data"><div class="in"><h1>Infographics</h1><p class="sub">Annual figures, April 2026</p>
 <div class="tabs"><button class="ig-tab active" onclick="switchIgTab(this,'crp-panel')">country risk heatmap</button><button class="ig-tab" onclick="switchIgTab(this,'coc-panel')">cost of capital by industry</button></div>
-<div id="crp-panel"><p class="dh">Country Risk Premium: World Heatmap</p><p class="s">178 countries. Hover over any country for details.</p>
+<div id="crp-panel"><p class="dh">Country Risk Premium: World Heatmap</p><p class="s">178 countries. <span class="dsk">Hover over</span><span class="mbl">Tap</span> any country for details.<span class="mbl"> Swipe sideways to pan the map.</span></p>
 <div class="mapcard"><div id="mapWrap"><p id="loading">Loading map…</p></div><div class="legend"><span>Low risk</span><div class="grad"></div><span>High risk</span><span><i class="nd"></i>No data</span></div></div>
 <p class="dh" style="margin-top:28px;font-size:16px">Country Risk Premium by region</p><ul class="regions"><li><span>World</span><b>2.99%</b></li><li><span>Asia</span><b>2.28%</b></li><li><span>Middle East</span><b>6.08%</b></li><li><span>Africa</span><b>16.47%</b></li><li><span>Eastern Europe &amp; Russia</span><b>7.95%</b></li><li><span>Western Europe</span><b>1.47%</b></li><li><span>North America</span><b>0.97%</b></li><li><span>Caribbean</span><b>19.98%</b></li><li><span>Central &amp; South America</span><b>9.77%</b></li><li><span>Australia &amp; New Zealand</span><b>0.05%</b></li></ul>
 <p style="margin:20px 0 0"><a class="btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6817942" target="_blank" rel="noopener">Open methodology</a><a class="btn" href="#models" onclick="goToModel();return false;">Go to model</a></p>
 <p class="note">The India CRP here is 2.03%, against 3.65% for India on the work page. The 3.65% uses Nifty 50 and the Nifty 10-Year G-Sec, an India-specific implied approach and the more precise estimate for India. The heatmap uses CDS spreads and global indices for cross-country comparability at scale.</p></div>
-<div id="coc-panel" style="display:none"><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div><p class="dh">Cost of Capital by Industry</p><p class="s">130 companies, ~55% of India's market capitalisation</p></div><button class="ig-tab sortb" id="sortb">Sort high to low</button></div><div class="cbox"><canvas id="cocChart" role="img" aria-label="Bar chart of cost of capital by industry"></canvas></div><p class="note">Hover a bar for the exact figure. Source: Cost of Capital India 2026</p></div></div></section>
+<div id="coc-panel" style="display:none"><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div><p class="dh">Cost of Capital by Industry</p><p class="s">130 companies, ~55% of India's market capitalisation</p></div><button class="ig-tab sortb" id="sortb">Sort high to low</button></div><div class="cbox"><canvas id="cocChart" role="img" aria-label="Bar chart of cost of capital by industry"></canvas></div><p class="note"><span class="dsk">Hover over</span><span class="mbl">Tap</span> a bar for the exact figure. Source: Cost of Capital India 2026</p></div></div></section>
 <section class="view" id="v-models"><div class="in"><h1>WACC Tools</h1><p class="sub">Open Excel tools, free to download</p><a class="rowl" href="Risk-Free Rate Calculator.xlsx" download><span>01</span><div><h3>Risk-Free Rate Estimation Engine</h3><p>Country-specific risk-free rates from 10-year government bond yields, sovereign CDS spreads and rating-based default spreads (Damodaran framework).</p></div><em>download ↓</em></a><a class="rowl" href="Global Equity Risk Premium Estimation.xlsx" download id="erp-model"><span>02</span><div><h3>Global ERP &amp; CRP Estimation Model</h3><p>Sovereign default spreads, country risk premiums and equity risk premiums for 180+ countries, using CDS data, credit ratings, PRS scores and market volatility.</p></div><em>download ↓</em></a><a class="rowl" href="Bottom Beta Estimation - India.xlsx" download><span>03</span><div><h3>Bottom-Up Beta, Indian Companies</h3><p>Unlevered industry beta from Damodaran sector data, re-levered to company beta for cleaner cost of equity.</p></div><em>download ↓</em></a></div></section>
 <section class="view" id="v-about"><div class="in"><h1>Contact</h1><p class="sub">Jay Prakash</p><p class="stmt">Let's talk.</p><p class="lede">Open to discussing finance, valuation, or opportunities.</p>
 <a class="mail" href="mailto:jayprak4sh@gmail.com">jayprak4sh@gmail.com</a><div><button class="btn fill" id="cp">Copy email</button><a class="btn" href="https://www.linkedin.com/in/jayprak4sh" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="RESUME JAYPRAKASH 2026.pdf" target="_blank" rel="noopener">Resume</a></div></div></section>
@@ -280,7 +300,7 @@ function getColor(crp) {
 }
 
 const wrap = document.getElementById('mapWrap');
-const W = wrap.clientWidth || 760;
+const W = Math.max(wrap.clientWidth || 760, innerWidth <= 860 ? 720 : 0);
 const H = Math.round(W * 0.52);
 wrap.style.height = H + 'px';
 
@@ -310,8 +330,8 @@ d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(w
     .on('mousemove', (e, d) => {
       const info = byId[+d.id];
       tip.style.display = 'block';
-      tip.style.left = (e.clientX + 16) + 'px';
-      tip.style.top  = (e.clientY - 48) + 'px';
+      tip.style.left = Math.max(8, Math.min(e.clientX + 16, innerWidth - 176)) + 'px';
+      tip.style.top = Math.max(8, e.clientY - 84) + 'px';
       if (info) {
         const bar = `<div style="width:100%;height:5px;border-radius:3px;margin-top:6px;background:${getColor(info.crp)}"></div>`;
         tip.innerHTML = `<strong>${info.name}</strong><br>
@@ -323,6 +343,8 @@ d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(w
     })
     .on('mouseleave', () => tip.style.display = 'none');
 
+  document.addEventListener('click', e => { if (!e.target.classList || !e.target.classList.contains('country')) tip.style.display = 'none'; });
+
   svg.append('path')
     .datum(d3.geoGraticule()())
     .attr('d', pathGen)
@@ -330,16 +352,18 @@ d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(w
     .attr('stroke','rgba(255,255,255,0.12)')
     .attr('stroke-width', 0.4);
 
+  if (innerWidth <= 860) { const p = proj([78, 22]); wrap.scrollLeft = Math.max(0, p[0] - wrap.clientWidth / 2); }
+
 }).catch(() => {
   document.getElementById('loading').textContent = 'Map could not load. Check internet connection.';
 });
 
 </script>
 <script>(function(){
-var $=function(i){return document.getElementById(i)},faces=[].slice.call(document.querySelectorAll('.f')),N=faces.length,cur=0,lock=false,view='work',prism=$('prism');
+var mob=function(){return matchMedia('(max-width:860px)').matches},$=function(i){return document.getElementById(i)},faces=[].slice.call(document.querySelectorAll('.f')),N=faces.length,cur=0,lock=false,view='work',prism=$('prism');
 function idx(){return((cur%N)+N)%N}
 function render(){prism.style.setProperty('--cur',cur);var k=idx();faces.forEach(function(f,i){f.classList.toggle('on',i===k)});
- document.querySelectorAll('#list button').forEach(function(b,i){b.classList.toggle('on',i===k)});
+ document.querySelectorAll('#list button').forEach(function(b,i){b.classList.toggle('on',i===k)});if(mob()){var lb=document.querySelector('#list button.on'),ls=$('list');if(lb&&ls)ls.scrollTo({left:lb.offsetLeft-ls.clientWidth/2+lb.offsetWidth/2,behavior:'smooth'})}
  var f=faces[k],a=$('ca');$('ct').textContent=f.dataset.title;$('cm').textContent=f.dataset.meta;a.href=f.dataset.href;a.textContent=f.dataset.dl?'Download ↓':'Open ↗';
  if(f.dataset.dl){a.setAttribute('download','');a.removeAttribute('target')}else{a.removeAttribute('download');a.target='_blank'}
  $('ctr').textContent=view==='work'?String(k+1).padStart(3,'0'):'000';navOn()}
@@ -349,38 +373,33 @@ faces.forEach(function(f,i){f.style.setProperty('--i',i);f.addEventListener('cli
 document.querySelectorAll('#list button').forEach(function(b,i){b.onclick=function(){goTo(i)}});
 addEventListener('wheel',function(e){if(view!=='work'||lock)return;var d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<16)return;lock=true;step(d>0?1:-1);setTimeout(function(){lock=false},800)},{passive:true});
 addEventListener('keydown',function(e){if(view!=='work')return;if(e.key==='ArrowRight'||e.key==='ArrowDown')step(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')step(-1)});
-var tx=0;addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(view!=='work')return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)step(d<0?1:-1)});
+var tx=0,ty=0,tok=false;addEventListener('touchstart',function(e){var t=e.target;tok=!!(t.closest&&t.closest('#v-work')&&!t.closest('#list'));tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',function(e){if(!tok||view!=='work')return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);else if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx))step(dy<0?1:-1)});
 /* views */
 var views=['work','data','models','about'];
-function navOn(){var k=view;document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===k)})}
+function navOn(){var k=view;document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===k)});var on=document.querySelector('#nav a.on'),nv=$('nav');if(on&&nv&&mob())nv.scrollTo({left:Math.max(0,on.offsetLeft-16),behavior:'smooth'})}
 function show(v){if(views.indexOf(v)<0)v='work';view=v;views.forEach(function(n){$('v-'+n).classList.toggle('on',n===v)});navOn();$('ctr').textContent=v==='work'?String(idx()+1).padStart(3,'0'):'000';if(v==='data'&&chart&&$('coc-panel').style.display!=='none'){chart.reset();chart.update()}}
 
 addEventListener('hashchange',function(){show(location.hash.slice(1))});show(location.hash.slice(1));
 window.goToModel=function(){location.hash='models';setTimeout(function(){var el=$('erp-model');el.scrollIntoView({block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')},450)};
 /* readouts */
 addEventListener('mousemove',function(e){$('xy').textContent='x'+e.clientX+' y'+e.clientY},{passive:true});
-function clk(){$('clk').textContent='India Standard Time, '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour12:false})+' (GMT+5:30)'}clk();setInterval(clk,1000);
+function clk(){$('clk').textContent=(mob()?'IST ':'India Standard Time, ')+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour12:false})+(mob()?'':' (GMT+5:30)')}clk();setInterval(clk,1000);
 /* chart */
 var names=['FMCG','Intelligence Technology','Pharmaceuticals','Healthcare','Auto & Parts','Steel & Metals','Oil & Gas','Infrastructure','Energy','Defence','Realty'],short=[['FMCG'],['Intelligence','Technology'],['Pharma-','ceuticals'],['Healthcare'],['Auto &','Parts'],['Steel &','Metals'],['Oil &','Gas'],['Infra-','structure'],['Energy'],['Defence'],['Realty']],vals=[11.7,13.6,11.9,11.6,11.3,13.4,11.7,13.4,11.7,14.7,13.3],order=vals.map(function(_,i){return i}),sorted=false,chart=null;
-var lp={id:'vals',afterDatasetsDraw:function(c){var x=c.scales.x,y=c.scales.y,g=c.ctx;g.save();g.font='500 11px Geist Mono, monospace';g.fillStyle='#0B0B0C';g.textAlign='center';c.data.datasets[0].data.forEach(function(v,i){g.fillText(v.toFixed(1)+'%',x.getPixelForValue(i),y.getPixelForValue(v)-8)});g.restore()}};
-function initChart(){if(chart||!window.Chart)return;chart=new Chart($('cocChart').getContext('2d'),{type:'bar',data:{labels:order.map(function(i){return short[i]}),datasets:[{data:order.map(function(i){return vals[i]}),backgroundColor:'#0B0B0C',hoverBackgroundColor:'#FF3B1F',borderRadius:0,barPercentage:.62,categoryPercentage:.8}]},
- options:{responsive:true,maintainAspectRatio:false,animation:{duration:900,easing:'easeOutQuart'},layout:{padding:{top:28}},interaction:{mode:'index',intersect:false},
- plugins:{legend:{display:false},tooltip:{yAlign:'bottom',caretPadding:40,backgroundColor:'#0B0B0C',titleColor:'#fff',bodyColor:'#fff',padding:12,cornerRadius:0,displayColors:false,titleFont:{family:'Geist',weight:'600',size:13},bodyFont:{family:'Geist Mono',size:12},callbacks:{title:function(it){return names[order[it[0].dataIndex]]},label:function(it){return 'Cost of capital: '+it.parsed.y.toFixed(1)+'%'}}}},
- scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#8A8A8E',font:{family:'Geist Mono',size:10},maxRotation:0,minRotation:0}},y:{min:0,max:16,border:{display:false},grid:{color:'#E4E4E7',drawTicks:false},title:{display:true,text:'Cost of capital (%)',color:'#8A8A8E',font:{family:'Geist Mono',size:11}},ticks:{color:'#8A8A8E',stepSize:4,padding:8,font:{family:'Geist Mono',size:10},callback:function(v){return v+'%'}}}}},plugins:[lp]})}
+var horiz=mob();
+var lp={id:'vals',afterDatasetsDraw:function(c){var g=c.ctx;g.save();g.font='500 11px Geist Mono, monospace';g.fillStyle='#0B0B0C';c.getDatasetMeta(0).data.forEach(function(b,i){var v=c.data.datasets[0].data[i],t=v.toFixed(1)+'%';if(horiz){g.textAlign='left';g.textBaseline='middle';g.fillText(t,b.x+8,b.y)}else{g.textAlign='center';g.fillText(t,b.x,b.y-8)}});g.restore()}};
+function initChart(){if(chart||!window.Chart)return;
+ var cat={grid:{display:false},border:{display:false},ticks:{color:horiz?'#0B0B0C':'#8A8A8E',font:{family:'Geist Mono',size:horiz?11:10},maxRotation:0,minRotation:0,autoSkip:false}};
+ var val={min:0,max:horiz?18:16,border:{display:false},grid:{color:'#E4E4E7',drawTicks:false},title:{display:true,text:'Cost of capital (%)',color:'#8A8A8E',font:{family:'Geist Mono',size:11}},ticks:{color:'#8A8A8E',stepSize:4,padding:8,font:{family:'Geist Mono',size:10},callback:function(v){return v+'%'}}};
+ var tt={backgroundColor:'#0B0B0C',titleColor:'#fff',bodyColor:'#fff',padding:12,cornerRadius:0,displayColors:false,titleFont:{family:'Geist',weight:'600',size:13},bodyFont:{family:'Geist Mono',size:12},callbacks:{title:function(it){return names[order[it[0].dataIndex]]},label:function(it){return 'Cost of capital: '+(horiz?it.parsed.x:it.parsed.y).toFixed(1)+'%'}}};
+ if(!horiz){tt.yAlign='bottom';tt.caretPadding=40}
+ chart=new Chart($('cocChart').getContext('2d'),{type:'bar',data:{labels:order.map(function(i){return short[i]}),datasets:[{data:order.map(function(i){return vals[i]}),backgroundColor:'#0B0B0C',hoverBackgroundColor:'#FF3B1F',borderRadius:0,barPercentage:.62,categoryPercentage:.8}]},
+ options:{indexAxis:horiz?'y':'x',responsive:true,maintainAspectRatio:false,animation:{duration:900,easing:'easeOutQuart'},layout:{padding:horiz?{right:44,top:4}:{top:28}},interaction:{mode:'index',axis:horiz?'y':'x',intersect:false},plugins:{legend:{display:false},tooltip:tt},scales:horiz?{x:val,y:cat}:{x:cat,y:val}},plugins:[lp]})}
 $('sortb').onclick=function(){sorted=!sorted;order=vals.map(function(_,i){return i});if(sorted)order.sort(function(a,b){return vals[b]-vals[a]});this.textContent=sorted?'Original order':'Sort high to low';chart.data.labels=order.map(function(i){return short[i]});chart.data.datasets[0].data=order.map(function(i){return vals[i]});chart.update()};
 window.switchIgTab=function(btn,id){document.querySelectorAll('.ig-tab:not(.sortb)').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');$('crp-panel').style.display=id==='crp-panel'?'':'none';$('coc-panel').style.display=id==='coc-panel'?'':'none';if(id==='coc-panel')initChart()};
 $('cp').onclick=function(){var b=this,m='jayprak4sh@gmail.com',d=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1600)};if(navigator.clipboard)navigator.clipboard.writeText(m).then(d,d);else d()};
-function geo(){var w=faces[0].offsetWidth;prism.style.setProperty('--ang',(360/N)+'deg');prism.style.setProperty('--r',(w/2/Math.tan(Math.PI/N))+'px')}geo();addEventListener('resize',geo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(geo);
+function geo(){document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');var w=faces[0].offsetWidth;prism.style.setProperty('--ang',(360/N)+'deg');prism.style.setProperty('--r',(w/2/Math.tan(Math.PI/N))+'px')}geo();addEventListener('resize',geo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(geo);
 render();
 })();
-</script><!-- MOBILE FIX: phone layout -->
-
-<script>
-(function(){
-  var tip=document.getElementById('tip');
-  function hide(){tip.style.display='none'}
-  document.getElementById('v-data').addEventListener('scroll',hide,{passive:true});
-  addEventListener('hashchange',hide);
-})();
-</script>
-</body></html>
+</script></body></html>
