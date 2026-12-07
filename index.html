@@ -50,6 +50,44 @@ nav{display:flex;gap:6px;font:400 12px var(--m)}nav a{padding:6px 11px;border:1p
 .tf .bg.t.h{font-size:clamp(20px,min(3.2vw,5vh),40px);line-height:1.08;letter-spacing:-.025em}
 .list .g{font:400 10px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--sig);margin:10px 0 2px}.list .g:first-child{margin-top:0}.list button.st span::after{content:" ★";color:var(--sig)}
 @media(max-width:860px){nav{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav::-webkit-scrollbar{display:none}header>div{flex:none}}
+</style><style>
+@media (max-width:860px), (max-height:500px) and (pointer:coarse){
+  :root{--w:min(76vw,330px);--ch:clamp(270px,calc(100vh - 340px),420px)}
+  @supports (height:100dvh){:root{--ch:clamp(270px,calc(100dvh - 310px),420px)}}
+  header{height:calc(120px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;background:#fff}
+  .brand{display:block;font-size:17px}
+  .ctr,.bar,.list,.hint{display:none}
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;overflow:visible;font-size:11px}
+  nav a{padding:7px 2px;text-align:center;border-color:var(--line)}
+  .view{top:calc(120px + env(safe-area-inset-top,0px));bottom:0}
+
+  /* small 3D prism */
+  #v-work{display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto}
+  .stage{flex:none;height:calc(var(--ch) + 24px);margin:auto 0 0;perspective:1400px;touch-action:pan-y}
+  .prism{height:var(--ch)}
+  .tf{padding:16px;gap:8px}
+  .tf .bg{font-size:60px}
+  .tf .bg.t{font-size:32px}
+  .tf .bg.t.h{font-size:26px;line-height:1.15}
+  .tf .ts{font-size:12.5px}
+  .row2 b{font-size:26px}
+  .row2 span{font-size:11px}
+  .cap{position:static;flex:none;margin:0 0 auto;padding:6px 20px calc(14px + env(safe-area-inset-bottom,0px))}
+  .cap h2{font-size:17px}
+  .cap p{font-size:10px;margin-bottom:8px}
+  .cap a{padding:8px 22px}
+  .cap::after{content:"\2039  swipe to turn  \203A";display:block;white-space:pre;margin-top:10px;font:400 11px var(--m);color:var(--mute)}
+
+  /* infographics + contact */
+  .tabs{flex-wrap:wrap}
+  #mapWrap{height:auto!important}
+  #mapWrap svg{display:block;height:auto}
+  .legend{flex-wrap:wrap}
+  #coc-panel{overflow-x:auto}
+  .cbox{min-width:640px}
+  #tip{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .mail{overflow-wrap:anywhere}
+}
 </style></head><body>
 <a class="skip" href="#stage">skip to work</a>
 <header><div style="display:flex;align-items:center"><span class="ctr" id="ctr">001</span><a class="brand" href="#work">Jay Prakash</a></div>
@@ -335,4 +373,14 @@ $('cp').onclick=function(){var b=this,m='jayprak4sh@gmail.com',d=function(){b.te
 function geo(){var w=faces[0].offsetWidth;prism.style.setProperty('--ang',(360/N)+'deg');prism.style.setProperty('--r',(w/2/Math.tan(Math.PI/N))+'px')}geo();addEventListener('resize',geo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(geo);
 render();
 })();
-</script></body></html>
+</script><!-- MOBILE FIX: phone layout -->
+
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function hide(){tip.style.display='none'}
+  document.getElementById('v-data').addEventListener('scroll',hide,{passive:true});
+  addEventListener('hashchange',hide);
+})();
+</script>
+</body></html>
