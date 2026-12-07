@@ -55,7 +55,7 @@ html{-webkit-text-size-adjust:100%}a,button{-webkit-tap-highlight-color:transpar
 .view{top:var(--hh,64px)}
 .mbl{display:none}
 @media(max-width:860px){
-:root{--bar:34px;--w:min(76vw,max(220px,calc((100vh - 360px)/1.1)),380px)}
+:root{--bar:34px;--w:min(88vw,max(240px,calc((100vh - 350px)/.95)),440px)}
 html,body{overscroll-behavior:none}
 header{height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 10px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header>div{padding:0 16px}
@@ -71,11 +71,12 @@ nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* prism on phones */
 #v-work{display:flex;flex-direction:column;place-items:unset}
 .stage{order:1;flex:1;min-height:0;height:auto;width:100%;margin:0;perspective:1800px;touch-action:none}
-.prism{height:calc(var(--w)*1.1)}
+.prism{height:calc(var(--w)*.9)}
+.f img,.f img.full{object-fit:contain;object-position:center;background:#f4f4f5}
 .f{border-radius:12px}
 .fh{padding:9px 12px}
-.tf{padding:18px 16px;justify-content:center}
-.tf .bg{font-size:clamp(46px,15vw,64px)}
+.tf{padding:14px 16px;justify-content:center}
+.tf .bg{font-size:clamp(40px,13vw,56px)}
 .tf .bg.t{font-size:clamp(24px,7vw,30px)}
 .tf .bg.t.h{font-size:clamp(21px,6.2vw,26px)}
 .tf .ts{font-size:12.5px;max-width:none}
